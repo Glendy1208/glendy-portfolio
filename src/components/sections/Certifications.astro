@@ -1,0 +1,478 @@
+
+---
+const certifications = [
+  {
+    title: "TOEFL",
+    issuer: "Ministry of Higher Education, Science, and Technology – University of Trunojoyo Madura",
+    description:
+      "Mengikuti tes kemampuan bahasa Inggris TOEFL dan memperoleh skor 460.",
+    driveId: "1WKmyY52Te9gg2wlDOmyZuYCwfiThngan",
+    category: "Language Proficiency",
+  },
+  {
+    title: "Machine Learning untuk Pemula",
+    issuer: "Dicoding Indonesia",
+    description:
+      "Mempelajari pengenalan data, data collecting, data cleaning, supervised dan unsupervised learning, regresi linear, decision tree, SVM, K-Means, neural network, serta TensorFlow. Proyek akhir berupa model machine learning untuk klasifikasi gambar.",
+    driveId: "1PVvIXUBtdHGNP8xeKeEWhMXHcwDHu0Ji",
+    category: "Machine Learning",
+  },
+  {
+    title: "Pengembangan Machine Learning",
+    issuer: "Dicoding Indonesia",
+    description:
+      "Mempelajari deep learning, TensorFlow dan Keras, Natural Language Processing, time series, image classification, recommendation system, reinforcement learning, konversi model, serta Generative AI. Proyek akhir berupa model deep learning untuk klasifikasi gambar.",
+    driveId: "1fSSiyr3AkpSsR7omvGgiOQO0FEyG3Olu",
+    category: "Deep Learning",
+  },
+  {
+    title: "Belajar Dasar AI",
+    issuer: "Dicoding Indonesia",
+    description:
+      "Mempelajari konsep dasar Artificial Intelligence, pemanfaatan data untuk AI, pengantar machine learning, serta konsep dan penerapan dasar deep learning.",
+    driveId: "1OjOqT3ze8xJ33ECN_eSJgiWFHKbenIBm",
+    category: "Artificial Intelligence",
+  },
+  {
+    title: "Belajar Dasar Data Science",
+    issuer: "Dicoding Indonesia",
+    description:
+      "Mempelajari fundamental data science, jenis dan karakteristik data, proses analisis data, teknologi pendukung seperti SQL dan spreadsheet, serta pemanfaatan machine learning dalam data science.",
+    driveId: "1jRJGaF7pNzqDmOx7HwhHKsxkkdRbEAY6",
+    category: "Data Science",
+  },
+  {
+    title: "Belajar Dasar Structured Query Language (SQL)",
+    issuer: "Dicoding Indonesia",
+    description:
+      "Mempelajari konsep data dan basis data relasional, penggunaan DBMS, dasar SQL, Data Definition Language (DDL), Data Manipulation Language (DML), constraints, serta praktik query untuk mengelola data.",
+    driveId: "1dQmRddf3wiRyG4o3aqY8bf5OQ-HS-197",
+    category: "Database",
+  },
+  {
+    title: "Belajar Dasar Visualisasi Data",
+    issuer: "Dicoding Indonesia",
+    description:
+      "Mempelajari konsep visualisasi data, persiapan dan transformasi data menggunakan spreadsheet, pembuatan grafik, storytelling dengan data, serta prinsip desain visualisasi yang efektif.",
+    driveId: "1Pi9_9vc107cmRMLAPUyV6ICnojzPBIJO",
+    category: "Data Visualization",
+  },
+  {
+    title: "Memulai Pemrograman dengan Python",
+    issuer: "Dicoding Indonesia",
+    description:
+      "Mempelajari dasar pemrograman Python, pengolahan data, ekspresi, percabangan, perulangan, array, matriks, fungsi, konsep OOP, PEP 8, unit testing, serta pengenalan berbagai library Python.",
+    driveId: "1VhwiBK_HpyF6j8SIlzcSX3IeJOQ81fzZ",
+    category: "Programming",
+  },
+];
+---
+
+<section id="certifications" class="certifications-section">
+  <div class="section-container">
+    <div class="section-heading">
+      <span class="section-label">CERTIFICATIONS</span>
+      <h2>Sertifikasi & <span>Pelatihan</span></h2>
+      <p>
+        Dokumentasi pembelajaran dan pengembangan kompetensi melalui
+        berbagai program sertifikasi profesional.
+      </p>
+    </div>
+
+    <div class="certifications-grid">
+      {certifications.map((cert, index) => (
+        <article class="cert-card">
+          <div class="cert-card-top">
+            <div class="cert-icon">
+              {cert.category === "Language Proficiency" ? "🌐" :
+               cert.category === "Machine Learning" ? "🤖" :
+               cert.category === "Deep Learning" ? "🧠" :
+               cert.category === "Artificial Intelligence" ? "✨" :
+               cert.category === "Data Science" ? "📊" :
+               cert.category === "Database" ? "🗄️" :
+               cert.category === "Data Visualization" ? "📈" : "💻"}
+            </div>
+
+            <span class="cert-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+
+          <div class="cert-content">
+            <span class="cert-category">{cert.category}</span>
+            <h3>{cert.title}</h3>
+            <p class="cert-issuer">{cert.issuer}</p>
+            <p class="cert-description">{cert.description}</p>
+          </div>
+
+          <div class="cert-card-footer">
+            <button
+              class="view-certificate"
+              type="button"
+              data-drive-id={cert.driveId}
+              data-cert-title={cert.title}
+            >
+              Lihat Sertifikat
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- PDF Preview Popup -->
+<dialog class="pdf-dialog" id="pdf-dialog">
+  <div class="pdf-dialog-header">
+    <div class="pdf-dialog-info">
+      <span class="pdf-dialog-label">CERTIFICATE PREVIEW</span>
+      <h3 id="pdf-title">Sertifikat</h3>
+    </div>
+
+    <button
+      type="button"
+      class="pdf-close"
+      id="pdf-close"
+      aria-label="Tutup sertifikat"
+    >
+      ×
+    </button>
+  </div>
+
+  <div class="pdf-viewer">
+    <iframe
+      id="pdf-frame"
+      title="Preview sertifikat PDF"
+      src="about:blank"
+      allow="autoplay"
+    ></iframe>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#pdf-dialog");
+  const frame = document.querySelector<HTMLIFrameElement>("#pdf-frame");
+  const title = document.querySelector<HTMLElement>("#pdf-title");
+  const closeButton = document.querySelector<HTMLButtonElement>("#pdf-close");
+
+  const certificateButtons =
+    document.querySelectorAll<HTMLButtonElement>("[data-drive-id]");
+
+  function closeCertificate() {
+    dialog?.close();
+  }
+
+  certificateButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const driveId = button.dataset.driveId;
+      const certificateTitle = button.dataset.certTitle;
+
+      if (!dialog || !frame || !driveId) return;
+
+      if (title) {
+        title.textContent = certificateTitle || "Sertifikat";
+      }
+
+      // Menggunakan Google Drive Preview, bukan link download.
+      frame.src = `https://drive.google.com/file/d/${driveId}/preview`;
+
+      dialog.showModal();
+      document.body.classList.add("pdf-open");
+    });
+  });
+
+  closeButton?.addEventListener("click", closeCertificate);
+
+  dialog?.addEventListener("close", () => {
+    if (frame) {
+      frame.src = "about:blank";
+    }
+
+    document.body.classList.remove("pdf-open");
+  });
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      closeCertificate();
+    }
+  });
+</script>
+
+<style>
+  .certifications-section {
+    padding: 100px 24px;
+    background: #f8fafc;
+  }
+
+  .section-container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .section-heading {
+    max-width: 650px;
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .section-heading h2 {
+    margin: 0 0 14px;
+    color: #0f172a;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+  }
+
+  .section-heading h2 span {
+    color: #2563eb;
+  }
+
+  .section-heading p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .cert-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-4px);
+    border-color: #bfdbfe;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.07);
+  }
+
+  .cert-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .cert-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 13px;
+    background: #eff6ff;
+    font-size: 23px;
+  }
+
+  .cert-number {
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .cert-content {
+    flex: 1;
+  }
+
+  .cert-category {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .cert-content h3 {
+    margin: 0 0 10px;
+    color: #0f172a;
+    font-family: "Manrope", sans-serif;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
+  .cert-issuer {
+    margin: 0 0 14px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .cert-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .cert-card-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .view-certificate {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #2563eb;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: gap 0.2s ease;
+  }
+
+  .view-certificate:hover {
+    gap: 14px;
+  }
+
+  .view-certificate span {
+    font-size: 17px;
+  }
+
+  /* Google Drive PDF Popup */
+
+  .pdf-dialog {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(900px, calc(100% - 40px));
+    height: min(85vh, 850px);
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    background: #0f172a;
+    color: white;
+    overflow: hidden;
+  }
+
+  .pdf-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pdf-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(3px);
+  }
+
+  .pdf-dialog-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 72px;
+    padding: 14px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0f172a;
+  }
+
+  .pdf-dialog-label {
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .pdf-dialog-info h3 {
+    margin: 4px 0 0;
+    color: white;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .pdf-close {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .pdf-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .pdf-viewer {
+    flex: 1;
+    min-height: 0;
+    background: #334155;
+  }
+
+  .pdf-viewer iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: white;
+  }
+
+  @media (max-width: 768px) {
+    .certifications-section {
+      padding: 76px 18px;
+    }
+
+    .certifications-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .cert-card {
+      padding: 22px;
+    }
+
+    .pdf-dialog {
+      width: calc(100% - 24px);
+      height: 85vh;
+      border-radius: 12px;
+    }
+
+    .pdf-dialog-header {
+      min-height: 64px;
+      padding: 12px 16px;
+    }
+
+    .pdf-dialog-info h3 {
+      font-size: 14px;
+    }
+  }
+</style>
