@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: "https://glendy1208.github.io",
-  base: "/portofolio",
+  base: "/glendy-portfolio",
   
   integrations: [react()],
 
