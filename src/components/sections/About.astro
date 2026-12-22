@@ -1,0 +1,368 @@
+
+---
+const highlights = [
+  {
+    value: "3.86",
+    label: "IPK / 4.00",
+    description: "Pencapaian akademis",
+  },
+  {
+    value: "2022–2026",
+    label: "Pendidikan",
+    description: "Teknik Informatika",
+  },
+  {
+    value: "3+",
+    label: "Area Teknologi",
+    description: "Web, Software & ML",
+  },
+];
+
+const interests = [
+  "Full Stack Development",
+  "Software Engineering",
+  "Machine Learning",
+  "Computer Vision",
+];
+---
+
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">GET TO KNOW ME</span>
+      <h2>Tentang Saya</h2>
+      <p>
+        Mengenal lebih dekat latar belakang, perjalanan, dan hal-hal
+        yang saya minati di bidang teknologi.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-content">
+        <h3>
+          Saya senang membangun solusi teknologi yang
+          <span>bermanfaat dan bermakna.</span>
+        </h3>
+
+        <div class="biography">
+          <p>
+            Saya adalah lulusan Teknik Informatika Universitas Trunojoyo
+            Madura dengan ketertarikan pada pengembangan perangkat lunak
+            dan kecerdasan buatan. Saya menikmati proses mengubah ide
+            menjadi solusi digital yang dapat digunakan untuk
+            menyelesaikan permasalahan nyata.
+          </p>
+
+          <p>
+            Saya memiliki pengalaman dalam pengembangan aplikasi web
+            menggunakan teknologi seperti JavaScript, React, Node.js,
+            Express.js, Laravel, dan berbagai teknologi basis data.
+            Saya juga pernah mengembangkan aplikasi Android menggunakan
+            Flutter dan Dart.
+          </p>
+
+          <p>
+            Selain pengembangan perangkat lunak, saya memiliki
+            ketertarikan pada Machine Learning dan Computer Vision.
+            Salah satu fokus akademis saya adalah penelitian klasifikasi
+            citra Acute Lymphoblastic Leukemia menggunakan EfficientNetV2
+            dan Weighted Ensemble of Networks.
+          </p>
+
+          <p>
+            Saya percaya bahwa proses belajar tidak berhenti setelah
+            menyelesaikan pendidikan. Karena itu, saya terus berusaha
+            mengembangkan kemampuan teknis, memperluas pengalaman,
+            dan mempelajari teknologi baru.
+          </p>
+        </div>
+
+        <div class="interest-area">
+          <h4>Bidang yang Saya Minati</h4>
+
+          <div class="interest-list">
+            {interests.map((interest) => (
+              <span class="interest-tag">{interest}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <aside class="about-sidebar">
+        <div class="highlight-card">
+          <span class="card-label">ACADEMIC BACKGROUND</span>
+          <h3>Teknik Informatika</h3>
+          <p>Universitas Trunojoyo Madura</p>
+          <div class="education-meta">
+            <span>2022 – 2026</span>
+            <span>IPK 3.86 / 4.00</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          {highlights.map((item) => (
+            <div class="stat-card">
+              <span class="stat-value">{item.value}</span>
+              <span class="stat-label">{item.label}</span>
+              <span class="stat-description">{item.description}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="about-note">
+          <span class="note-indicator"></span>
+          <p>
+            Selalu terbuka untuk kesempatan belajar, berkolaborasi,
+            dan mengembangkan solusi teknologi.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    padding-block: var(--section-spacing);
+    background: var(--color-surface);
+  }
+
+  .container {
+    width: min(100% - 48px, var(--page-width));
+    margin-inline: auto;
+  }
+
+  .section-heading {
+    max-width: 620px;
+    margin-bottom: 64px;
+  }
+
+  .section-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--color-brand-600);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .section-heading h2 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+
+  .section-heading > p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+    gap: 72px;
+  }
+
+  .about-content h3 {
+    max-width: 600px;
+    margin-bottom: 28px;
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    line-height: 1.35;
+    letter-spacing: -0.045em;
+  }
+
+  .about-content h3 span {
+    color: var(--color-brand-600);
+  }
+
+  .biography {
+    display: grid;
+    gap: 18px;
+  }
+
+  .biography p {
+    font-size: 0.96rem;
+    line-height: 1.9;
+  }
+
+  .interest-area {
+    margin-top: 36px;
+  }
+
+  .interest-area h4 {
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+
+  .interest-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .interest-tag {
+    padding: 9px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-background);
+    color: var(--color-ink-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .about-sidebar {
+    display: grid;
+    gap: 16px;
+  }
+
+  .highlight-card {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-background);
+  }
+
+  .card-label {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--color-brand-600);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .highlight-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+  }
+
+  .highlight-card > p {
+    font-size: 0.9rem;
+  }
+
+  .education-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    display: flex;
+    min-height: 140px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  .stat-value {
+    margin-bottom: 8px;
+    color: var(--color-brand-600);
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .stat-label {
+    color: var(--color-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .stat-description {
+    margin-top: 3px;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+  }
+
+  .about-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--color-brand-50);
+  }
+
+  .note-indicator {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--color-brand-600);
+  }
+
+  .about-note p {
+    color: var(--color-brand-700);
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    .about-content {
+      max-width: 720px;
+    }
+
+    .about-sidebar {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+
+    .about-note {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      width: calc(100% - 32px);
+    }
+
+    .section-heading {
+      margin-bottom: 40px;
+    }
+
+    .about-grid {
+      gap: 32px;
+    }
+
+    .about-sidebar {
+      grid-template-columns: 1fr;
+    }
+
+    .about-note {
+      grid-column: auto;
+    }
+
+    .highlight-card {
+      padding: 22px;
+    }
+
+    .stat-card {
+      min-height: 125px;
+      padding: 16px;
+    }
+  }
+</style>

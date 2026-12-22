@@ -1,0 +1,82 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/shared/Navbar.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Glendy Hernandez | Portfolio",
+  description = "Portfolio profesional Glendy Hernandez, Full Stack Developer dan Machine Learning Enthusiast.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content={description} />
+    <meta name="author" content="Glendy Hernandez" />
+    <meta name="theme-color" content="#f8fafc" />
+
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+  </head>
+
+  <body>
+    <Navbar />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p>© {new Date().getFullYear()} Glendy Hernandez.</p>
+        <p>Dibuat dengan semangat untuk terus berkembang.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .footer-content {
+    width: min(100% - 48px, var(--page-width));
+    min-height: 90px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .footer-content p {
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    .footer-content {
+      width: calc(100% - 32px);
+      min-height: 100px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 4px;
+    }
+  }
+</style>

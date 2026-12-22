@@ -1,0 +1,478 @@
+---
+const baseUrl = import.meta.env.BASE_URL;
+
+const highlights = [
+  "Full Stack Development",
+  "Software Engineering",
+  "Machine Learning",
+];
+
+const technologies = [
+  "JavaScript",
+  "React",
+  "Laravel",
+  "Python",
+  "Computer Vision",
+  "Office Tools"
+];
+---
+
+<section id="home" class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="availability">
+        <span class="availability-dot"></span>
+        <span>PERSONAL PORTFOLIO</span>
+      </div>
+
+      <p class="hero-greeting">Halo, perkenalkan saya</p>
+
+      <h1>
+        Glendy Hernandez<span>.</span>
+      </h1>
+
+      <h2>
+        Informatics Enthusiast &amp;
+        <span> Developer.</span>
+      </h2>
+
+      <p class="hero-description">
+        Saya memiliki ketertarikan dalam membangun aplikasi web,
+        mengembangkan solusi perangkat lunak, serta mengeksplorasi
+        teknologi Machine Learning dan Computer Vision.
+      </p>
+
+      <div class="hero-highlights">
+        {
+          highlights.map((item) => (
+            <span class="highlight-item">
+              <span class="highlight-check">✓</span>
+              {item}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="hero-actions">
+        <a href="#projects" class="primary-button">
+          Lihat Proyek
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a href="#contact" class="secondary-button">
+          Hubungi Saya
+        </a>
+      </div>
+
+      <div class="technology-list">
+        <span class="technology-label">TECHNOLOGIES</span>
+
+        <div class="technology-items">
+          {technologies.map((tech) => <span>{tech}</span>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="photo-decoration"></div>
+
+      <div class="photo-frame">
+        <img
+          src={`${baseUrl}images/profile/profile.webp`}
+          alt="Foto profesional Glendy Hernandez"
+          width="1086"
+          height="1448"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="floating-card">
+        <div class="floating-icon">
+          <span>✦</span>
+        </div>
+
+        <div>
+          <strong>Always Learning</strong>
+          <p>Building &amp; Growing</p>
+        </div>
+      </div>
+
+      <div class="visual-caption">
+        <span>01</span>
+        <span>GET TO KNOW ME</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-background);
+  }
+
+  .hero-container {
+    width: min(100% - 48px, var(--page-width));
+    min-height: 690px;
+    margin-inline: auto;
+    padding-block: 88px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 64px;
+  }
+
+  /* LEFT CONTENT */
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .availability {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    padding: 9px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .availability-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-brand-600);
+    box-shadow: 0 0 0 4px var(--color-brand-50);
+  }
+
+  .hero-greeting {
+    margin-bottom: 10px;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  .hero-content h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.065em;
+  }
+
+  .hero-content h1 span {
+    color: var(--color-brand-600);
+  }
+
+  .hero-content h2 {
+    max-width: 590px;
+    margin-bottom: 24px;
+    color: var(--color-ink-secondary);
+    font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-content h2 span {
+    color: var(--color-brand-600);
+  }
+
+  .hero-description {
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 25px;
+  }
+
+  .highlight-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-ink-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .highlight-check {
+    color: var(--color-brand-600);
+    font-weight: 800;
+  }
+
+  /* BUTTONS */
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition:
+      transform var(--transition-fast),
+      background var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .primary-button {
+    background: var(--color-brand-600);
+    color: white;
+  }
+
+  .primary-button:hover {
+    background: var(--color-brand-700);
+    transform: translateY(-2px);
+  }
+
+  .secondary-button {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .secondary-button:hover {
+    border-color: var(--color-brand-600);
+    color: var(--color-brand-600);
+    transform: translateY(-2px);
+  }
+
+  /* TECHNOLOGIES */
+
+  .technology-list {
+    margin-top: 55px;
+  }
+
+  .technology-label {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--color-subtle);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .technology-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .technology-items span {
+    padding: 7px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-surface);
+    color: var(--color-ink-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  /* RIGHT VISUAL */
+
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    justify-self: end;
+    padding: 18px 18px 45px 0;
+  }
+
+  .photo-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75%;
+    height: 82%;
+    border-radius: 24px;
+    background: var(--color-brand-100);
+  }
+
+  .photo-frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 7px solid var(--color-surface);
+    border-radius: 20px;
+    background: var(--color-surface-secondary);
+    box-shadow: var(--shadow-card);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .floating-card {
+    position: absolute;
+    z-index: 2;
+    right: -25px;
+    bottom: 90px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 19px;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .floating-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--color-brand-50);
+    color: var(--color-brand-600);
+    font-size: 1.4rem;
+  }
+
+  .floating-card strong {
+    display: block;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+  }
+
+  .floating-card p {
+    margin-top: 2px;
+    font-size: 0.73rem;
+  }
+
+  .visual-caption {
+    position: absolute;
+    right: 18px;
+    bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .visual-caption span:first-child {
+    color: var(--color-brand-600);
+  }
+
+  /* TABLET */
+
+  @media (max-width: 950px) {
+    .hero-container {
+      min-height: auto;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 35px;
+      padding-block: 75px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.6rem, 5.5vw, 3.7rem);
+    }
+
+    .hero-content h2 {
+      font-size: 1.55rem;
+    }
+
+    .floating-card {
+      right: -12px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 700px) {
+    .hero-container {
+      width: calc(100% - 40px);
+      grid-template-columns: 1fr;
+      gap: 55px;
+      padding-block: 65px 75px;
+    }
+
+    .hero-content {
+      order: 1;
+    }
+
+    .hero-visual {
+      order: 2;
+      width: min(100%, 390px);
+      justify-self: center;
+      padding-right: 10px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.7rem, 10vw, 4rem);
+    }
+
+    .hero-content h2 {
+      font-size: 1.55rem;
+    }
+
+    .hero-description {
+      font-size: 0.95rem;
+    }
+
+    .technology-list {
+      margin-top: 38px;
+    }
+
+    .floating-card {
+      right: -5px;
+      bottom: 85px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .hero-container {
+      width: calc(100% - 32px);
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .hero-actions a {
+      width: 100%;
+    }
+
+    .hero-highlights {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .floating-card {
+      padding: 11px 13px;
+    }
+  }
+</style>

@@ -1,0 +1,232 @@
+---
+const navigation = [
+  { label: "Beranda", href: "#home" },
+  { label: "Tentang", href: "#about" },
+  { label: "Keahlian", href: "#skills" },
+  { label: "Proyek", href: "#projects" },
+  { label: "Pengalaman", href: "#experience" },
+];
+---
+
+<header class="site-header">
+  <nav class="navbar" aria-label="Navigasi utama">
+    <a href="#home" class="brand" aria-label="Glendy - Beranda">
+      Glendy<span>.</span>
+    </a>
+
+    <div class="desktop-navigation">
+      {
+        navigation.map((item) => (
+          <a class="nav-link" href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <a href="#contact" class="contact-button desktop-contact">
+      Hubungi Saya
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <details class="mobile-menu">
+      <summary aria-label="Buka menu navigasi">
+        <span class="menu-icon"></span>
+        <span class="menu-icon"></span>
+      </summary>
+
+      <div class="mobile-menu-panel">
+        {
+          navigation.map((item) => (
+            <a class="mobile-nav-link" href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+
+        <a href="#contact" class="contact-button mobile-contact">
+          Hubungi Saya
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<script>
+  const mobileMenu = document.querySelector(".mobile-menu");
+
+  if (mobileMenu instanceof HTMLDetailsElement) {
+    const menuLinks = mobileMenu.querySelectorAll("a");
+
+    menuLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.open = false;
+      });
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(14px);
+  }
+
+  .navbar {
+    width: min(100% - 48px, var(--page-width));
+    min-height: 76px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    color: var(--color-ink);
+  }
+
+  .brand span {
+    color: var(--color-brand-600);
+  }
+
+  .desktop-navigation {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: 8px;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+  }
+
+  .nav-link:hover {
+    color: var(--color-brand-600);
+  }
+
+  .contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid var(--color-brand-600);
+    border-radius: var(--radius-pill);
+    background: var(--color-brand-600);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      background var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .contact-button:hover {
+    background: var(--color-brand-700);
+    transform: translateY(-2px);
+  }
+
+  .contact-button span {
+    font-size: 1rem;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: relative;
+  }
+
+  .mobile-menu summary {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-icon {
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-ink);
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 0;
+    width: min(280px, calc(100vw - 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .mobile-nav-link {
+    padding: 11px 12px;
+    border-radius: 8px;
+    color: var(--color-ink-secondary);
+    font-size: 0.95rem;
+    transition: background var(--transition-fast);
+  }
+
+  .mobile-nav-link:hover {
+    background: var(--color-surface-secondary);
+    color: var(--color-brand-600);
+  }
+
+  .mobile-contact {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 850px) {
+    .desktop-navigation,
+    .desktop-contact {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .navbar {
+      width: calc(100% - 32px);
+      min-height: 68px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+    }
+  }
+</style>
