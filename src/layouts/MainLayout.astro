@@ -1,4 +1,3 @@
-
 ---
 import "../styles/global.css";
 import Navbar from "../components/shared/Navbar.astro";
@@ -7,6 +6,8 @@ interface Props {
   title?: string;
   description?: string;
 }
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 const {
   title = "Glendy Hernandez | Portfolio",
@@ -38,8 +39,8 @@ const footerLinks = [
 
     <title>{title}</title>
 
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
-    <link rel="icon" type="image/x-icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
+    <link rel="icon" type="image/x-icon" href={`${baseUrl}favicon.ico`} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -65,8 +66,8 @@ const footerLinks = [
           </a>
 
           <p>
-            Membangun solusi digital melalui teknologi,
-            kreativitas, dan semangat untuk terus berkembang.
+            Membangun solusi digital melalui teknologi, kreativitas, dan
+            semangat untuk terus berkembang.
           </p>
 
           <span class="footer-location">
@@ -96,9 +97,13 @@ const footerLinks = [
             rel="noopener noreferrer"
             class="github-link"
           >
-            <span class="github-icon" aria-hidden="true">⌘</span>
+            <span class="github-icon" aria-hidden="true">
+              ⌘
+            </span>
             GitHub
-            <span class="external-icon" aria-hidden="true">↗</span>
+            <span class="external-icon" aria-hidden="true">
+              ↗
+            </span>
           </a>
 
           <a href="mailto:glendyhernandezpmg@gmail.com" class="email-link">
@@ -110,12 +115,11 @@ const footerLinks = [
       <!-- Bottom Footer -->
       <div class="footer-bottom">
         <div class="footer-bottom-content">
-          <p>
-            © {currentYear} Glendy Hernandez. All rights reserved.
-          </p>
+          <p>© {currentYear} Glendy Hernandez. All rights reserved.</p>
 
           <p>
-            Tuhan adalah sumber dari segala kemampuan dan talenta yang saya miliki.
+            Tuhan adalah sumber dari segala kemampuan dan talenta yang saya
+            miliki.
           </p>
         </div>
       </div>
