@@ -1,3 +1,4 @@
+
 ---
 import "../styles/global.css";
 import Navbar from "../components/shared/Navbar.astro";
@@ -11,6 +12,18 @@ const {
   title = "Glendy Hernandez | Portfolio",
   description = "Portfolio profesional Glendy Hernandez, Full Stack Developer dan Machine Learning Enthusiast.",
 } = Astro.props;
+
+const currentYear = new Date().getFullYear();
+
+const footerLinks = [
+  { label: "Tentang", href: "#about" },
+  { label: "Keahlian", href: "#skills" },
+  { label: "Proyek", href: "#projects" },
+  { label: "Pengalaman", href: "#experience" },
+  { label: "Sertifikasi", href: "#certifications" },
+  { label: "Karya Multimedia", href: "#creative-works" },
+  { label: "Kontak", href: "#contact" },
+];
 ---
 
 <!doctype html>
@@ -41,9 +54,67 @@ const {
     </main>
 
     <footer class="site-footer">
-      <div class="footer-content">
-        <p>© {new Date().getFullYear()} Glendy Hernandez.</p>
-        <p>Dibuat dengan semangat untuk terus berkembang.</p>
+      <div class="footer-container">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#home" class="footer-logo">
+            Glendy<span>.</span>
+          </a>
+
+          <p>
+            Membangun solusi digital melalui teknologi,
+            kreativitas, dan semangat untuk terus berkembang.
+          </p>
+
+          <span class="footer-location">
+            <span aria-hidden="true">⌖</span>
+            Surabaya, Indonesia
+          </span>
+        </div>
+
+        <!-- Navigation -->
+        <div class="footer-navigation">
+          <h3>Navigasi</h3>
+
+          <div class="footer-links">
+            {footerLinks.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="footer-social">
+          <h3>Terhubung</h3>
+
+          <a
+            href="https://github.com/Glendy1208"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="github-link"
+          >
+            <span class="github-icon" aria-hidden="true">⌘</span>
+            GitHub
+            <span class="external-icon" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="mailto:glendyhernandezpmg@gmail.com" class="email-link">
+            glendyhernandezpmg@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>
+            © {currentYear} Glendy Hernandez. All rights reserved.
+          </p>
+
+          <p>
+            Designed & developed with care.
+          </p>
+        </div>
       </div>
     </footer>
   </body>
@@ -51,32 +122,171 @@ const {
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--color-border);
-    background: var(--color-surface);
+    background: #0f172a;
+    color: #ffffff;
   }
 
-  .footer-content {
+  .footer-container {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: 70px;
     width: min(100% - 48px, var(--page-width));
-    min-height: 90px;
     margin-inline: auto;
+    padding: 64px 0 58px;
+  }
+
+  /* Brand */
+
+  .footer-logo {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #ffffff;
+    font-family: "Manrope", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+  }
+
+  .footer-logo span {
+    color: #60a5fa;
+  }
+
+  .footer-brand > p {
+    max-width: 330px;
+    margin-bottom: 22px;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .footer-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+    font-size: 12px;
+  }
+
+  .footer-location span {
+    color: #60a5fa;
+    font-size: 17px;
+  }
+
+  /* Navigation and Social */
+
+  .footer-navigation h3,
+  .footer-social h3 {
+    margin: 7px 0 22px;
+    color: #ffffff;
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 18px;
+  }
+
+  .footer-links a,
+  .github-link,
+  .email-link {
+    color: #94a3b8;
+    font-size: 12px;
+    transition: color 0.2s ease;
+  }
+
+  .footer-links a:hover,
+  .github-link:hover,
+  .email-link:hover {
+    color: #60a5fa;
+  }
+
+  /* GitHub */
+
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+  }
+
+  .github-icon {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 17px;
+  }
+
+  .external-icon {
+    color: #60a5fa;
+    font-size: 14px;
+  }
+
+  .email-link {
+    display: block;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+  }
+
+  /* Bottom */
+
+  .footer-bottom {
+    border-top: 1px solid #1e293b;
+  }
+
+  .footer-bottom-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    width: min(100% - 48px, var(--page-width));
+    min-height: 68px;
+    margin-inline: auto;
   }
 
-  .footer-content p {
-    font-size: 0.85rem;
+  .footer-bottom-content p {
+    color: #64748b;
+    font-size: 11px;
   }
 
-  @media (max-width: 600px) {
-    .footer-content {
-      width: calc(100% - 32px);
-      min-height: 100px;
+  /* Responsive */
+
+  @media (max-width: 768px) {
+    .footer-container {
+      grid-template-columns: 1fr 1fr;
+      gap: 42px 30px;
+      padding: 52px 0;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-container {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      width: calc(100% - 36px);
+    }
+
+    .footer-brand {
+      grid-column: auto;
+    }
+
+    .footer-bottom-content {
+      width: calc(100% - 36px);
+      min-height: 85px;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      gap: 4px;
+      gap: 5px;
     }
   }
 </style>
