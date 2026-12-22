@@ -1,5 +1,8 @@
 
+
 ---
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
 const projects = [
   {
     id: "briefapp",
@@ -21,12 +24,12 @@ const projects = [
     ],
     images: [
       {
-        src: "/images/projects/briefapp/kosong.webp",
+        src: `${baseUrl}images/projects/briefapp/kosong.webp`,
         alt: "Tampilan aplikasi BriefApp sebelum data briefing diisi",
         caption: "Kondisi awal pencatatan",
       },
       {
-        src: "/images/projects/briefapp/berisi.webp",
+        src: `${baseUrl}images/projects/briefapp/berisi.webp`,
         alt: "Tampilan aplikasi BriefApp setelah data briefing diisi",
         caption: "Pencatatan briefing terisi",
       },
@@ -61,27 +64,27 @@ const projects = [
     ],
     images: [
       {
-        src: "/images/projects/explore-banyuwangi/home.webp",
+        src: `${baseUrl}images/projects/explore-banyuwangi/home.webp`,
         alt: "Halaman utama Explore Banyuwangi",
         caption: "Halaman utama",
       },
       {
-        src: "/images/projects/explore-banyuwangi/wisata.webp",
+        src: `${baseUrl}images/projects/explore-banyuwangi/wisata.webp`,
         alt: "Halaman katalog wisata Banyuwangi",
         caption: "Katalog destinasi wisata",
       },
       {
-        src: "/images/projects/explore-banyuwangi/hotel.webp",
+        src: `${baseUrl}images/projects/explore-banyuwangi/hotel.webp`,
         alt: "Halaman daftar hotel",
         caption: "Daftar hotel",
       },
       {
-        src: "/images/projects/explore-banyuwangi/HotelDetil.webp",
+        src: `${baseUrl}images/projects/explore-banyuwangi/HotelDetil.webp`,
         alt: "Halaman detail hotel",
         caption: "Detail hotel",
       },
       {
-        src: "/images/projects/explore-banyuwangi/Rental.webp",
+        src: `${baseUrl}images/projects/explore-banyuwangi/Rental.webp`,
         alt: "Halaman layanan rental kendaraan",
         caption: "Layanan rental kendaraan",
       },
@@ -114,17 +117,17 @@ const projects = [
     ],
     images: [
       {
-        src: "/images/projects/foto-web/list-alumni.webp",
+        src: `${baseUrl}images/projects/foto-web/list-alumni.webp`,
         alt: "Halaman daftar alumni SiLuni",
         caption: "Daftar alumni",
       },
       {
-        src: "/images/projects/foto-web/postingan.webp",
+        src: `${baseUrl}images/projects/foto-web/postingan.webp`,
         alt: "Halaman postingan SiLuni",
         caption: "Aktivitas dan postingan",
       },
       {
-        src: "/images/projects/foto-web/view-profil-alumni.webp",
+        src: `${baseUrl}images/projects/foto-web/view-profil-alumni.webp`,
         alt: "Halaman profil alumni SiLuni",
         caption: "Detail profil alumni",
       },
@@ -333,6 +336,7 @@ const projects = [
     },
   );
 </script>
+
 
 <style>
   .projects-section {
