@@ -1,0 +1,917 @@
+
+---
+const projects = [
+  {
+    id: "briefapp",
+    icon: "📱",
+    category: "Mobile Application",
+    year: "2026",
+    title: "Aplikasi Pencatat Briefing",
+    shortDescription:
+      "Aplikasi Android untuk membantu pencatatan briefing harian dan standardisasi template KPI karyawan.",
+    description:
+      "Aplikasi pencatat briefing harian yang dikembangkan untuk membantu proses pencatatan aktivitas briefing karyawan. Aplikasi ini dibuat sebagai solusi digital untuk menggantikan pencatatan manual dan membantu menyeragamkan format penilaian KPI.",
+    role: "Mobile Application Developer",
+    technologies: ["Flutter", "Dart", "Android"],
+    features: [
+      "Pencatatan briefing harian secara digital.",
+      "Standardisasi template pencatatan KPI karyawan.",
+      "Dapat digunakan secara offline.",
+      "Dirancang untuk digunakan pada perangkat tablet Android.",
+    ],
+    images: [
+      {
+        src: "/images/projects/briefapp/kosong.webp",
+        alt: "Tampilan aplikasi BriefApp sebelum data briefing diisi",
+        caption: "Kondisi awal pencatatan",
+      },
+      {
+        src: "/images/projects/briefapp/berisi.webp",
+        alt: "Tampilan aplikasi BriefApp setelah data briefing diisi",
+        caption: "Pencatatan briefing terisi",
+      },
+    ],
+  },
+  {
+    id: "banyuwangi",
+    icon: "✈️",
+    category: "Full Stack Web Development",
+    year: "2025",
+    title: "Explore Banyuwangi",
+    shortDescription:
+      "Website pariwisata Banyuwangi dengan katalog destinasi, pemesanan hotel, rental kendaraan, dan integrasi pembayaran.",
+    description:
+      "Explore Banyuwangi merupakan website pariwisata yang dikembangkan untuk memudahkan pengguna menjelajahi destinasi wisata dan mengakses layanan perjalanan. Website ini menyediakan katalog wisata serta fitur pemesanan akomodasi dan kendaraan dalam satu platform.",
+    role: "Full Stack Web Developer Intern",
+    technologies: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "Sequelize",
+      "PostgreSQL",
+      "Midtrans",
+    ],
+    features: [
+      "Katalog destinasi wisata Banyuwangi.",
+      "Informasi dan pemesanan hotel.",
+      "Detail informasi akomodasi.",
+      "Layanan rental kendaraan.",
+      "Integrasi payment gateway Midtrans.",
+      "REST API untuk pengelolaan data aplikasi.",
+    ],
+    images: [
+      {
+        src: "/images/projects/explore-banyuwangi/home.webp",
+        alt: "Halaman utama Explore Banyuwangi",
+        caption: "Halaman utama",
+      },
+      {
+        src: "/images/projects/explore-banyuwangi/wisata.webp",
+        alt: "Halaman katalog wisata Banyuwangi",
+        caption: "Katalog destinasi wisata",
+      },
+      {
+        src: "/images/projects/explore-banyuwangi/hotel.webp",
+        alt: "Halaman daftar hotel",
+        caption: "Daftar hotel",
+      },
+      {
+        src: "/images/projects/explore-banyuwangi/HotelDetil.webp",
+        alt: "Halaman detail hotel",
+        caption: "Detail hotel",
+      },
+      {
+        src: "/images/projects/explore-banyuwangi/Rental.webp",
+        alt: "Halaman layanan rental kendaraan",
+        caption: "Layanan rental kendaraan",
+      },
+    ],
+  },
+  {
+    id: "siluni",
+    icon: "🎓",
+    category: "Web Application",
+    year: "2024",
+    title: "SiLuni — Sistem Informasi Alumni",
+    shortDescription:
+      "Platform pengelolaan data alumni yang mendukung pelacakan karier, informasi pekerjaan, dan aktivitas alumni.",
+    description:
+      "SiLuni merupakan sistem informasi alumni yang dikembangkan untuk membantu pengelolaan data alumni dan mendukung hubungan antara alumni dengan institusi. Sistem ini menyediakan informasi profil alumni, aktivitas, serta informasi terkait perkembangan karier.",
+    role: "Web Developer",
+    technologies: [
+      "Laravel",
+      "PHP",
+      "Eloquent ORM",
+      "Bootstrap",
+      "MySQL",
+    ],
+    features: [
+      "Pengelolaan dan pencarian data alumni.",
+      "Halaman profil alumni.",
+      "Informasi aktivitas dan postingan alumni.",
+      "Pelacakan karier dan media sosial alumni.",
+      "Informasi lowongan pekerjaan.",
+    ],
+    images: [
+      {
+        src: "/images/projects/foto-web/list-alumni.webp",
+        alt: "Halaman daftar alumni SiLuni",
+        caption: "Daftar alumni",
+      },
+      {
+        src: "/images/projects/foto-web/postingan.webp",
+        alt: "Halaman postingan SiLuni",
+        caption: "Aktivitas dan postingan",
+      },
+      {
+        src: "/images/projects/foto-web/view-profil-alumni.webp",
+        alt: "Halaman profil alumni SiLuni",
+        caption: "Detail profil alumni",
+      },
+    ],
+  },
+];
+---
+
+<section id="projects" class="projects-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">MY WORK</span>
+      <h2>Featured Projects</h2>
+      <p>
+        Beberapa proyek yang pernah saya kembangkan sebagai bagian
+        dari pengalaman profesional, akademis, dan eksplorasi teknologi.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((project, index) => (
+        <article class="project-card">
+          <div class={`project-icon project-icon-${project.id}`}>
+            <span aria-hidden="true">{project.icon}</span>
+            <span class="project-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+
+          <div class="project-content">
+            <div class="project-meta">
+              <span>{project.category}</span>
+              <span>{project.year}</span>
+            </div>
+
+            <h3>{project.title}</h3>
+            <p>{project.shortDescription}</p>
+
+            <div class="card-footer">
+              <span class="project-tech-count">
+                {project.technologies.length} Technologies
+              </span>
+
+              <button
+                class="detail-button"
+                type="button"
+                data-open-dialog={project.id}
+                aria-haspopup="dialog"
+                aria-label={`Lihat detail ${project.title}`}
+              >
+                Lihat Detail
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  {projects.map((project) => (
+    <dialog
+      class="project-dialog"
+      id={`dialog-${project.id}`}
+      aria-labelledby={`title-${project.id}`}
+    >
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <div>
+            <span class="dialog-category">{project.category}</span>
+            <h2 id={`title-${project.id}`}>{project.title}</h2>
+          </div>
+
+          <button
+            type="button"
+            class="close-button"
+            data-close-dialog
+            aria-label="Tutup detail proyek"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="project-description">
+            <span class="detail-label">OVERVIEW</span>
+            <p>{project.description}</p>
+          </div>
+
+          <div class="detail-information">
+            <div>
+              <span class="detail-label">ROLE</span>
+              <p>{project.role}</p>
+            </div>
+
+            <div>
+              <span class="detail-label">YEAR</span>
+              <p>{project.year}</p>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">TECHNOLOGIES</span>
+            <div class="technology-list">
+              {project.technologies.map((technology) => (
+                <span class="technology-tag">{technology}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">KEY FEATURES</span>
+            <ul class="feature-list">
+              {project.features.map((feature) => (
+                <li>
+                  <span class="feature-check">✓</span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="gallery-section">
+            <div class="gallery-heading">
+              <div>
+                <span class="detail-label">PROJECT GALLERY</span>
+                <h3>Preview Tampilan</h3>
+              </div>
+              <span class="gallery-count">
+                {project.images.length} Screenshots
+              </span>
+            </div>
+
+            <div class={`project-gallery gallery-${project.id}`}>
+              {project.images.map((image, index) => (
+                <figure class="gallery-item">
+                  <div class="gallery-image">
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption>
+                    <span class="image-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {image.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <span>Project Showcase · {project.year}</span>
+          <button type="button" class="footer-close" data-close-dialog>
+            Tutup Detail
+          </button>
+        </div>
+      </div>
+    </dialog>
+  ))}
+</section>
+
+<script>
+  const openButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-open-dialog]",
+  );
+
+  openButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const projectId = button.dataset.openDialog;
+      if (!projectId) return;
+
+      const dialog = document.getElementById(
+        `dialog-${projectId}`,
+      ) as HTMLDialogElement | null;
+
+      dialog?.showModal();
+      document.body.classList.add("dialog-open");
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>(".project-dialog").forEach(
+    (dialog) => {
+      dialog.querySelectorAll("[data-close-dialog]").forEach((button) => {
+        button.addEventListener("click", () => {
+          dialog.close();
+        });
+      });
+
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener("close", () => {
+        if (!document.querySelector(".project-dialog[open]")) {
+          document.body.classList.remove("dialog-open");
+        }
+      });
+    },
+  );
+</script>
+
+<style>
+  .projects-section {
+    padding-block: var(--section-spacing);
+    background: var(--color-surface);
+  }
+
+  .container {
+    width: min(100% - 48px, var(--page-width));
+    margin-inline: auto;
+  }
+
+  .section-heading {
+    max-width: 650px;
+    margin-bottom: 48px;
+  }
+
+  .section-label,
+  .detail-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--color-brand-600);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .section-heading h2 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+
+  .section-heading > p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    transition:
+      transform var(--transition-normal),
+      box-shadow var(--transition-normal),
+      border-color var(--transition-normal);
+  }
+
+  .project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-brand-200);
+    box-shadow: var(--shadow-card);
+  }
+
+  .project-icon {
+    position: relative;
+    display: grid;
+    min-height: 190px;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .project-icon > span:first-child {
+    position: relative;
+    z-index: 1;
+    font-size: 4.5rem;
+    filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.1));
+    transition: transform var(--transition-normal);
+  }
+
+  .project-card:hover .project-icon > span:first-child {
+    transform: scale(1.12) rotate(-5deg);
+  }
+
+  .project-icon-briefapp {
+    background:
+      radial-gradient(circle at 50% 45%, #dbeafe 0, transparent 45%),
+      #eff6ff;
+  }
+
+  .project-icon-banyuwangi {
+    background:
+      radial-gradient(circle at 50% 45%, #bbf7d0 0, transparent 48%),
+      #ecfdf5;
+  }
+
+  .project-icon-siluni {
+    background:
+      radial-gradient(circle at 50% 45%, #ddd6fe 0, transparent 48%),
+      #f5f3ff;
+  }
+
+  .project-number {
+    position: absolute;
+    right: 20px;
+    bottom: 14px;
+    color: rgba(15, 23, 42, 0.28);
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 800;
+  }
+
+  .project-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 15px;
+    color: var(--color-brand-600);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .project-meta span:last-child {
+    color: var(--color-muted);
+  }
+
+  .project-content h3 {
+    margin-bottom: 12px;
+    font-size: 1.22rem;
+    line-height: 1.4;
+  }
+
+  .project-content > p {
+    margin-bottom: 26px;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .project-tech-count {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+  }
+
+  .detail-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-brand-600);
+    border-radius: var(--radius-pill);
+    background: var(--color-brand-600);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background var(--transition-fast);
+  }
+
+  .detail-button:hover {
+    background: var(--color-brand-700);
+  }
+
+  .detail-button span {
+    font-size: 1rem;
+  }
+
+  /* Dialog */
+
+  .project-dialog {
+    width: min(1000px, calc(100% - 32px));
+    max-width: none;
+    max-height: min(90vh, 900px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.2);
+  }
+
+  .project-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: dialog-enter 220ms ease both;
+  }
+
+  .project-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(5px);
+  }
+
+  @keyframes dialog-enter {
+    from {
+      opacity: 0;
+      transform: translateY(15px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .dialog-shell {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .dialog-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .dialog-category {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-brand-600);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .dialog-header h2 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+  }
+
+  .close-button {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-size: 1.6rem;
+    line-height: 1;
+    transition:
+      background var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .close-button:hover {
+    background: var(--color-ink);
+    color: white;
+  }
+
+  .dialog-body {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px;
+    overscroll-behavior: contain;
+  }
+
+  .project-description {
+    margin-bottom: 26px;
+  }
+
+  .project-description p {
+    font-size: 0.94rem;
+    line-height: 1.9;
+  }
+
+  .detail-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 26px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-background);
+  }
+
+  .detail-information p {
+    color: var(--color-ink-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .detail-block {
+    margin-bottom: 28px;
+  }
+
+  .technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .technology-tag {
+    padding: 8px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-background);
+    color: var(--color-ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .feature-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--color-ink-secondary);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .feature-check {
+    display: grid;
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    place-items: center;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--color-brand-50);
+    color: var(--color-brand-600);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  /* Screenshot gallery */
+
+  .gallery-section {
+    margin-top: 38px;
+    padding-top: 30px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .gallery-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .gallery-heading .detail-label {
+    margin-bottom: 8px;
+  }
+
+  .gallery-heading h3 {
+    font-size: 1.35rem;
+  }
+
+  .gallery-count {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+  }
+
+  .project-gallery {
+    display: grid;
+    gap: 18px;
+  }
+
+  .gallery-item {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-background);
+  }
+
+  .gallery-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px;
+    background: #f1f5f9;
+  }
+
+  .gallery-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    object-position: top center;
+    border-radius: 5px;
+  }
+
+  .gallery-item figcaption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-ink-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .image-index {
+    color: var(--color-brand-600);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  /* BriefApp: portrait screenshots */
+
+  .gallery-briefapp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .gallery-briefapp .gallery-image {
+    min-height: 260px;
+    padding: 14px;
+  }
+
+  .gallery-briefapp .gallery-image img {
+    width: auto;
+    max-width: 100%;
+    max-height: 590px;
+    object-fit: contain;
+  }
+
+  /* Explore Banyuwangi: tall website screenshots */
+
+  .gallery-banyuwangi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .gallery-banyuwangi .gallery-image img {
+    max-height: 540px;
+  }
+
+  /* SiLuni: three-column gallery */
+
+  .gallery-siluni {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+
+  .gallery-siluni .gallery-image img {
+    max-height: 460px;
+  }
+
+  .gallery-siluni .gallery-item figcaption {
+    padding: 12px 10px;
+    font-size: 0.74rem;
+  }
+
+  .dialog-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 30px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .dialog-footer > span {
+    color: var(--color-muted);
+    font-size: 0.76rem;
+  }
+
+  .footer-close {
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .footer-close:hover {
+    border-color: var(--color-brand-600);
+    color: var(--color-brand-600);
+  }
+
+  @media (max-width: 900px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-siluni {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      width: calc(100% - 32px);
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-icon {
+      min-height: 155px;
+    }
+
+    .project-content {
+      padding: 22px;
+    }
+
+    .project-dialog {
+      width: calc(100% - 20px);
+      max-height: 92vh;
+      border-radius: 15px;
+    }
+
+    .dialog-header {
+      padding: 20px;
+    }
+
+    .dialog-body {
+      padding: 20px;
+    }
+
+    .dialog-footer {
+      padding: 14px 20px;
+    }
+
+    .gallery-briefapp,
+    .gallery-banyuwangi,
+    .gallery-siluni {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-briefapp .gallery-image img {
+      max-height: 65vh;
+    }
+
+    .gallery-banyuwangi .gallery-image img,
+    .gallery-siluni .gallery-image img {
+      max-height: 65vh;
+    }
+
+    .gallery-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>

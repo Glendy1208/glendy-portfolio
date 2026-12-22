@@ -1,0 +1,571 @@
+---
+const experiences = [
+  {
+    company: "PT Landmark Retail Trading (Babyshop)",
+    role: "Sales Assistant & Cashier",
+    type: "Contract",
+    location: "Surabaya",
+    period: "Jun 2026 – Nov 2026",
+    category: "Professional Experience",
+    highlights: [
+      "Menginisiasi dan membangun aplikasi Android pencatatan briefing harian menggunakan Flutter dan Dart di luar tanggung jawab pekerjaan utama. Aplikasi ini membantu menggantikan pencatatan manual serta menyeragamkan template KPI staf.",
+      "Menjalankan operasional retail, termasuk pengelolaan stok dan inventaris toko dengan metode FIFO, FEFO, serta Stock Opname.",
+      "Menangani transaksi kasir dan pelaporan closing penjualan harian.",
+      "Konsisten mencapai target penjualan Rp20–30 juta per minggu melalui pelayanan informatif, upselling, dan cross-selling.",
+    ],
+  },
+  {
+    company: "PT IGS Indonesia Group",
+    role: "Full Stack Web Developer",
+    type: "Internship",
+    location: "Surabaya",
+    period: "Feb 2025 – Jul 2025",
+    category: "Professional Experience",
+    highlights: [
+      "Mengembangkan website pariwisata Banyuwangi pada sisi frontend dan backend menggunakan React.js, Express.js, dan Sequelize.",
+      "Membangun fitur informasi destinasi wisata, pemesanan hotel, serta persewaan transportasi.",
+      "Mengintegrasikan payment gateway Midtrans dan mengembangkan REST API CRUD untuk kebutuhan wisatawan, vendor, dan admin.",
+      "Merancang antarmuka responsif untuk desktop dan perangkat mobile, serta melakukan debugging dan pengujian fungsional.",
+    ],
+  },
+  {
+    company: "GBI Betlehem Surabaya",
+    role: "Pelayan Multimedia",
+    type: "Volunteer",
+    location: "Surabaya",
+    period: "Jan 2025 – Sekarang",
+    category: "Volunteer Experience",
+    highlights: [
+      "Membuat thumbnail YouTube serta video opening dan closing untuk kebutuhan live streaming ibadah.",
+      "Mengoperasikan live streaming selama pelaksanaan ibadah.",
+      "Mengelola pemutaran lirik lagu dan membantu pengaturan sound mixer selama ibadah berlangsung.",
+    ],
+  },
+  {
+    company: "WargaLab Teknik Informatika",
+    role: "Divisi Media dan Komunikasi",
+    type: "Organization",
+    location: "Bangkalan, Madura",
+    period: "Jun 2024 – Jun 2025",
+    category: "Organizational Experience",
+    highlights: [
+      "Mengelola publikasi informasi dan media digital organisasi secara terjadwal.",
+      "Mempublikasikan lebih dari 30 pengumuman dan informasi kegiatan melalui platform digital.",
+    ],
+  },
+  {
+    company: "Universitas Trunojoyo Madura",
+    role: "Asisten Dosen & Asisten Praktikum",
+    type: "Academic",
+    location: "Bangkalan, Madura",
+    period: "Feb 2023 – Des 2024",
+    category: "Academic Experience",
+    highlights: [
+      "Menyampaikan materi praktikum Algoritma Pemrograman, Struktur Data, dan Pengembangan Web kepada lebih dari 40 mahasiswa per kelas.",
+      "Mengoordinasikan administrasi serta kebutuhan laboratorium untuk mendukung kelancaran kegiatan praktikum.",
+    ],
+  },
+  {
+    company: "PT Lion Express (Bandar Udara Juanda)",
+    role: "Daily Worker",
+    type: "Operational",
+    location: "Sidoarjo",
+    period: "",
+    category: "Additional Experience",
+    highlights: [
+      "Melakukan pemindaian paket Shopee, Lion Parcel Reguler, POS, dan Bosspack yang ditolak untuk pengiriman melalui jalur udara.",
+      "Melakukan inspeksi paket, termasuk membuka paket apabila diperlukan untuk memastikan alasan penolakan, kemudian melakukan repack.",
+      "Membantu menyortir paket yang memenuhi ketentuan untuk disusun dalam palet dan dipindahkan ke area khusus.",
+      "Bekerja dengan sistem shift pagi, siang, maupun malam.",
+    ],
+  },
+];
+
+const education = {
+  institution: "Universitas Trunojoyo Madura",
+  degree: "S1 Teknik Informatika",
+  period: "2022 – 2026",
+  gpa: "3,86",
+  scale: "4,00",
+  location: "Bangkalan, Madura",
+};
+---
+
+<section id="experience" class="experience-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">MY JOURNEY</span>
+      <h2>Experience & Education</h2>
+      <p>
+        Perjalanan profesional, akademis, dan organisasi yang membentuk
+        pengalaman serta kemampuan saya di bidang teknologi dan bidang lainnya.
+      </p>
+    </div>
+
+    <div class="experience-layout">
+      <div class="experience-column">
+        <div class="column-heading">
+          <span class="heading-icon" aria-hidden="true">↗</span>
+          <div>
+            <span class="eyebrow">CAREER & ACTIVITIES</span>
+            <h3>Pengalaman</h3>
+          </div>
+        </div>
+
+        <div class="experience-timeline">
+          {experiences.map((experience) => (
+            <article class="experience-item">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <div class="experience-card">
+                <div class="experience-card-top">
+                  <span class="experience-category">{experience.category}</span>
+                  {experience.period && (
+                    <span class="experience-period">{experience.period}</span>
+                  )}
+                </div>
+
+                <h4>{experience.company}</h4>
+                <div class="experience-role">
+                  <span>{experience.role}</span>
+                  <span class="type-separator">·</span>
+                  <span>{experience.type}</span>
+                </div>
+
+                <div class="experience-location">
+                  <span aria-hidden="true">⌖</span>
+                  {experience.location}
+                </div>
+
+                <ul>
+                  {experience.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <aside class="education-column">
+        <div class="column-heading">
+          <span class="heading-icon education-icon" aria-hidden="true">⌂</span>
+          <div>
+            <span class="eyebrow">ACADEMIC BACKGROUND</span>
+            <h3>Pendidikan</h3>
+          </div>
+        </div>
+
+        <article class="education-card">
+          <div class="education-mark" aria-hidden="true">UTM</div>
+          <span class="education-label">UNIVERSITY</span>
+          <h4>{education.institution}</h4>
+          <p class="education-degree">{education.degree}</p>
+
+          <div class="education-meta">
+            <span aria-hidden="true">◷</span>
+            {education.period}
+          </div>
+          <div class="education-meta">
+            <span aria-hidden="true">⌖</span>
+            {education.location}
+          </div>
+
+          <div class="gpa-panel">
+            <span class="gpa-label">GRADE POINT AVERAGE</span>
+            <div class="gpa-value">
+              <strong>{education.gpa}</strong>
+              <span>/ {education.scale}</span>
+            </div>
+            <span class="gpa-caption">Indeks Prestasi Kumulatif</span>
+          </div>
+        </article>
+
+        <div class="education-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <p>
+            Terus mengembangkan kemampuan melalui pengalaman praktis,
+            pembelajaran mandiri, dan eksplorasi teknologi.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience-section {
+    padding-block: var(--section-spacing);
+    background: var(--color-background);
+  }
+
+  .container {
+    width: min(100% - 48px, var(--page-width));
+    margin-inline: auto;
+  }
+
+  .section-heading {
+    max-width: 680px;
+    margin-bottom: 52px;
+  }
+
+  .section-label,
+  .eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--color-brand-600);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .section-heading h2 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+
+  .section-heading > p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .experience-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.85fr);
+    align-items: start;
+    gap: 48px;
+  }
+
+  .column-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .heading-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--color-brand-100);
+    border-radius: 14px;
+    background: var(--color-brand-50);
+    color: var(--color-brand-600);
+    font-size: 1.5rem;
+  }
+
+  .column-heading .eyebrow {
+    margin-bottom: 4px;
+    font-size: 0.65rem;
+  }
+
+  .column-heading h3 {
+    font-size: 1.35rem;
+  }
+
+  .experience-timeline {
+    position: relative;
+    display: grid;
+    gap: 22px;
+    padding-left: 22px;
+  }
+
+  .experience-timeline::before {
+    position: absolute;
+    top: 8px;
+    bottom: 12px;
+    left: 5px;
+    width: 1px;
+    background: var(--color-border);
+    content: "";
+  }
+
+  .experience-item {
+    position: relative;
+    min-width: 0;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    top: 25px;
+    left: -22px;
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--color-brand-600);
+    border-radius: 50%;
+    background: var(--color-background);
+    box-shadow: 0 0 0 4px var(--color-brand-50);
+  }
+
+  .experience-card {
+    padding: 23px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    transition:
+      border-color var(--transition-normal),
+      box-shadow var(--transition-normal),
+      transform var(--transition-normal);
+  }
+
+  .experience-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-brand-200);
+    box-shadow: var(--shadow-card);
+  }
+
+  .experience-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    margin-bottom: 12px;
+  }
+
+  .experience-category {
+    color: var(--color-brand-600);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .experience-period {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .experience-card h4 {
+    margin-bottom: 7px;
+    font-size: 1.08rem;
+    line-height: 1.45;
+  }
+
+  .experience-role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .type-separator {
+    color: var(--color-muted);
+  }
+
+  .experience-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-size: 0.76rem;
+  }
+
+  .experience-card ul {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .experience-card li {
+    position: relative;
+    padding-left: 17px;
+    color: var(--color-ink-secondary);
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  .experience-card li::before {
+    position: absolute;
+    top: 0.65em;
+    left: 1px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-brand-500);
+    content: "";
+  }
+
+  .education-column {
+    position: sticky;
+    top: 100px;
+  }
+
+  .education-icon {
+    background: #eff6ff;
+  }
+
+  .education-card {
+    padding: 26px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .education-mark {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: var(--color-brand-600);
+    color: white;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .education-label,
+  .gpa-label {
+    color: var(--color-brand-600);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .education-card h4 {
+    margin-top: 9px;
+    font-size: 1.18rem;
+    line-height: 1.45;
+  }
+
+  .education-degree {
+    margin-top: 6px;
+    color: var(--color-ink-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .education-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .gpa-panel {
+    margin-top: 26px;
+    padding: 19px;
+    border: 1px solid var(--color-brand-100);
+    border-radius: 13px;
+    background: var(--color-brand-50);
+  }
+
+  .gpa-value {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 8px;
+    color: var(--color-ink);
+  }
+
+  .gpa-value strong {
+    font-family: var(--font-display);
+    font-size: 2.35rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+
+  .gpa-value span {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .gpa-caption {
+    display: block;
+    margin-top: 2px;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+  }
+
+  .education-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 17px;
+    border: 1px solid var(--color-border);
+    border-radius: 13px;
+    background: var(--color-surface);
+  }
+
+  .note-icon {
+    color: var(--color-brand-600);
+    font-size: 1.1rem;
+  }
+
+  .education-note p {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .experience-layout {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    .education-column {
+      position: static;
+    }
+
+    .education-card,
+    .education-note {
+      max-width: 560px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      width: calc(100% - 32px);
+    }
+
+    .section-heading {
+      margin-bottom: 36px;
+    }
+
+    .experience-layout {
+      gap: 36px;
+    }
+
+    .experience-timeline {
+      padding-left: 17px;
+    }
+
+    .timeline-marker {
+      left: -17px;
+    }
+
+    .experience-card {
+      padding: 19px;
+    }
+
+    .experience-card-top {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .education-card {
+      padding: 22px;
+    }
+  }
+</style>
