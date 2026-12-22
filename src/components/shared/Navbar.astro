@@ -1,3 +1,4 @@
+
 ---
 const navigation = [
   { label: "Beranda", href: "#home" },
@@ -17,13 +18,11 @@ const navigation = [
     </a>
 
     <div class="desktop-navigation">
-      {
-        navigation.map((item) => (
-          <a class="nav-link" href={item.href}>
-            {item.label}
-          </a>
-        ))
-      }
+      {navigation.map((item) => (
+        <a class="nav-link" href={item.href}>
+          {item.label}
+        </a>
+      ))}
     </div>
 
     <a href="#contact" class="contact-button desktop-contact">
@@ -38,13 +37,11 @@ const navigation = [
       </summary>
 
       <div class="mobile-menu-panel">
-        {
-          navigation.map((item) => (
-            <a class="mobile-nav-link" href={item.href}>
-              {item.label}
-            </a>
-          ))
-        }
+        {navigation.map((item) => (
+          <a class="mobile-nav-link" href={item.href}>
+            {item.label}
+          </a>
+        ))}
 
         <a href="#contact" class="contact-button mobile-contact">
           Hubungi Saya
@@ -56,6 +53,7 @@ const navigation = [
 </header>
 
 <script>
+  // Menutup menu mobile setelah tautan diklik
   const mobileMenu = document.querySelector(".mobile-menu");
 
   if (mobileMenu instanceof HTMLDetailsElement) {
@@ -66,6 +64,93 @@ const navigation = [
         mobileMenu.open = false;
       });
     });
+  }
+
+  // Mengambil seluruh link navigasi
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>(
+    ".nav-link, .mobile-nav-link",
+  );
+
+  // Mengambil tombol Hubungi Saya
+  const contactButtons = document.querySelectorAll<HTMLAnchorElement>(
+    ".desktop-contact, .mobile-contact",
+  );
+
+  // Mengumpulkan ID section dari navigasi
+  const sectionIds = [
+    ...new Set(
+      Array.from(navLinks)
+        .map((link) => link.getAttribute("href"))
+        .filter((href): href is string => href?.startsWith("#") ?? false)
+        .map((href) => href.slice(1)),
+    ),
+    "contact",
+  ];
+
+  // Mengambil elemen section yang tersedia di halaman
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(
+      (section): section is HTMLElement => section instanceof HTMLElement,
+    );
+
+  // Mengatur status active pada navigasi
+  function setActiveLink(sectionId: string) {
+    const activeHref = `#${sectionId}`;
+
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === activeHref;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    // Tombol Hubungi Saya aktif hanya pada section contact
+    contactButtons.forEach((button) => {
+      const isActive = sectionId === "contact";
+
+      button.classList.toggle("active", isActive);
+
+      if (isActive) {
+        button.setAttribute("aria-current", "location");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  // Mengamati section yang sedang terlihat
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visibleSections = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+      if (visibleSections.length > 0) {
+        setActiveLink(visibleSections[0].target.id);
+      }
+    },
+    {
+      root: null,
+      rootMargin: "-100px 0px -60% 0px",
+      threshold: 0,
+    },
+  );
+
+  sections.forEach((section) => observer.observe(section));
+
+  // Menentukan navigasi aktif ketika halaman pertama kali dibuka
+  if (sections.length > 0) {
+    const initialSection = sections.find(
+      (section) => section.getBoundingClientRect().top >= 0,
+    );
+
+    setActiveLink(initialSection?.id ?? sections[0].id);
   }
 </script>
 
@@ -90,6 +175,7 @@ const navigation = [
     gap: 32px;
   }
 
+  /* Brand */
   .brand {
     flex-shrink: 0;
     font-family: var(--font-display);
@@ -103,6 +189,7 @@ const navigation = [
     color: var(--color-brand-600);
   }
 
+  /* Desktop Navigation */
   .desktop-navigation {
     display: flex;
     align-items: center;
@@ -122,6 +209,30 @@ const navigation = [
     color: var(--color-brand-600);
   }
 
+  .nav-link.active {
+    color: var(--color-brand-600);
+    font-weight: 700;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-brand-600);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-fast);
+  }
+
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+
+  /* Contact Button */
   .contact-button {
     display: inline-flex;
     align-items: center;
@@ -136,7 +247,9 @@ const navigation = [
     font-weight: 600;
     transition:
       background var(--transition-fast),
-      transform var(--transition-fast);
+      border-color var(--transition-fast),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
   }
 
   .contact-button:hover {
@@ -144,10 +257,18 @@ const navigation = [
     transform: translateY(-2px);
   }
 
+  /* Active state untuk Hubungi Saya */
+  .contact-button.active {
+    background: var(--color-brand-700);
+    border-color: var(--color-brand-700);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
   .contact-button span {
     font-size: 1rem;
   }
 
+  /* Mobile Menu */
   .mobile-menu {
     display: none;
     position: relative;
@@ -198,7 +319,9 @@ const navigation = [
     border-radius: 8px;
     color: var(--color-ink-secondary);
     font-size: 0.95rem;
-    transition: background var(--transition-fast);
+    transition:
+      background var(--transition-fast),
+      color var(--transition-fast);
   }
 
   .mobile-nav-link:hover {
@@ -206,10 +329,17 @@ const navigation = [
     color: var(--color-brand-600);
   }
 
+  .mobile-nav-link.active {
+    background: var(--color-surface-secondary);
+    color: var(--color-brand-600);
+    font-weight: 700;
+  }
+
   .mobile-contact {
     margin-top: 8px;
   }
 
+  /* Responsive */
   @media (max-width: 850px) {
     .desktop-navigation,
     .desktop-contact {
