@@ -9,17 +9,11 @@ interface Props {
 }
 
 const {
-  title = "Glendy Hernandez | Full Stack Developer & Software Engineer",
-  description = "Portfolio Glendy Hernandez, Software Developer dengan pengalaman dalam Full Stack Development, Flutter, dan Machine Learning. Lihat proyek, pengalaman, serta karya digital yang telah dikembangkan.",
+  title = "Glendy Hernandez | Portfolio",
+  description = "Portfolio profesional Glendy Hernandez, Full Stack Developer dan Machine Learning Enthusiast.",
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
-
-const siteUrl = "https://glendy1208.github.io/portofolio";
-const canonicalURL = new URL(Astro.url.pathname, `${siteUrl}/`).toString();
-
-// Sesuaikan dengan nama file foto profil yang sebenarnya.
-const ogImage = `${siteUrl}/images/profile/profile.webp`;
 
 const footerLinks = [
   { label: "Tentang", href: "#about" },
@@ -38,34 +32,12 @@ const footerLinks = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary SEO -->
-    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Glendy Hernandez" />
-    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#f8fafc" />
-    <link rel="canonical" href={canonicalURL} />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="id_ID" />
-    <meta property="og:site_name" content="Portfolio Glendy Hernandez" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Glendy Hernandez Portfolio" />
+    <title>{title}</title>
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="preconnect"
@@ -163,6 +135,8 @@ const footerLinks = [
     padding: 64px 0 58px;
   }
 
+  /* Brand */
+
   .footer-logo {
     display: inline-block;
     margin-bottom: 16px;
@@ -198,6 +172,8 @@ const footerLinks = [
     font-size: 17px;
   }
 
+  /* Navigation and Social */
+
   .footer-navigation h3,
   .footer-social h3 {
     margin: 7px 0 22px;
@@ -226,6 +202,8 @@ const footerLinks = [
   .email-link:hover {
     color: #60a5fa;
   }
+
+  /* GitHub */
 
   .github-link {
     display: inline-flex;
@@ -256,6 +234,8 @@ const footerLinks = [
     line-height: 1.7;
   }
 
+  /* Bottom */
+
   .footer-bottom {
     border-top: 1px solid #1e293b;
   }
@@ -274,6 +254,8 @@ const footerLinks = [
     color: #64748b;
     font-size: 11px;
   }
+
+  /* Responsive */
 
   @media (max-width: 768px) {
     .footer-container {
